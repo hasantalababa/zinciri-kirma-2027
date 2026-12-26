@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="tr" data-surface="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Zinciri Kırma 2027 · Sonsuzluk — 52 Haftalık Halka ve Niyet Atölyesi</title>
+  <meta name="description" content="Zinciri Kırma 2027 Sonsuzluk: Haftada dört günle kapanan 52 haftalık sonsuzluk döngüsü, içsel niyet manifestosu, esnek ritim analizi ve yüksek çözünürlüklü poster atölyesi." />
+  <meta name="theme-color" content="#F7F3EB" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Sonsuzluk 27" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest?v=3" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
+</head>
+<body>
+  <!-- ====================================================================
+       TOP ATELIER HEADER
+       ==================================================================== -->
+  <header class="atelier-header" role="banner">
+    <div class="header-inner">
+      <div class="brand-cluster">
+        <a href="#poster" class="brand-mark" id="brandHomeLink" aria-label="Zinciri Kırma 2027 Sonsuzluk Ana Görünüm">
+          <h1 class="brand-title">ZİNCİRİ KIRMA</h1>
+          <span class="brand-year">2027</span>
+        </a>
+
+        <div class="chain-switcher" title="Aktif Sonsuzluk Zinciri">
+          <span class="chain-dot" id="activeChainDot"></span>
+          <label for="chainSelect" class="sr-only">Zincir Seç</label>
+          <select id="chainSelect" class="chain-select" aria-label="Aktif Zincir Seçimi"></select>
+          <button type="button" id="btnEditChain" class="icon-btn-sm" title="Niyet ve Zincir Ayarları" aria-label="Niyet ve Zincir Ayarları">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+          </button>
+          <button type="button" id="btnNewChain" class="icon-btn-sm" title="Yeni Sonsuzluk Zinciri Ekle" aria-label="Yeni Sonsuzluk Zinciri Ekle">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Çalışma Alanı Görünümleri">
+        <button type="button" class="nav-tab is-active" id="tabPoster" data-view="poster">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z" />
+          </svg>
+          <span>Sonsuzluk</span>
+        </button>
+        <button type="button" class="nav-tab" id="tabLedger" data-view="ledger">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span>52 Halka</span>
+        </button>
+        <button type="button" class="nav-tab" id="tabInsights" data-view="insights">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18" />
+            <path d="M7 16l4-5 4 3 5-7" />
+          </svg>
+          <span>Ritim & İçgörü</span>
+        </button>
+      </nav>
+
+      <div class="utility-cluster">
+        <button type="button" class="tool-btn" id="btnSoundToggle" title="Mürekkep ve Çan Sesleri" aria-label="Ses Efektlerini Aç veya Kapat">
+          <svg id="iconSoundOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <svg id="iconSoundOff" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+        </button>
+
+        <button type="button" class="tool-btn" id="btnSurfaceCycle" title="Kâğıt Yüzeyini Değiştir (Pamuk Kâğıt / Parşömen / Gece Mürekkebi)" aria-label="Kâğıt Yüzeyini Değiştir">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <span class="btn-label-hide-sm" id="surfaceLabel">Kâğıt</span>
+        </button>
+
+        <button type="button" class="tool-btn is-accent" id="btnOpenExport" title="Posteri İndir, Yazdır veya Yedekle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span class="btn-label-hide-sm">Poster & Yedek</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       LIVE RHYTHM & TODAY RIBBON
+       ==================================================================== -->
+  <section class="rhythm-ribbon" aria-label="Güncel Ritim ve Durum Özeti">
+    <div class="ribbon-card">
+      <div class="ribbon-left">
+        <div class="pulse-seal" id="ribbonSeal">∞</div>
+        <div class="ribbon-copy">
+          <div class="ribbon-headline" id="ribbonHeadline">2027 Sonsuzluk Döngüsü</div>
+          <div class="ribbon-sub" id="ribbonSub">Haftada dört gün: halka kapanır, içini boya.</div>
+        </div>
+      </div>
+
+      <div class="ribbon-metrics">
+        <div class="mini-stat">
+          <div class="mini-stat-val" id="statClosedRings">0<span>/52</span></div>
+          <div class="mini-stat-lbl">Kapanan Halka</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-val" id="statActiveDays">0<span>/365</span></div>
+          <div class="mini-stat-lbl">Eylem Günü</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-val" id="statCrownRays">0<span>/156</span></div>
+          <div class="mini-stat-lbl">Taç Işını</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-val" id="statRingStreak">0</div>
+          <div class="mini-stat-lbl">Halka Akışı</div>
+        </div>
+      </div>
+
+      <div class="ribbon-actions">
+        <button type="button" class="btn-ghost-pill" id="btnOpenVows">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+          </svg>
+          <span id="btnVowsLabel">Niyet Yaz</span>
+        </button>
+
+        <button type="button" class="btn-ghost-pill" id="btnSimulate" title="52 haftalık sonsuzluk akışını canlı önizle (gerçek verini bozmaz)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3" />
+          </svg>
+          <span id="btnSimulateLabel">2027 Önizle</span>
+        </button>
+
+        <button type="button" class="btn-stamp" id="btnPrimaryStamp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span id="btnPrimaryStampLabel">1. Halkayı Boya</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       MAIN WORKSPACE
+       ==================================================================== -->
+  <main class="workspace-main">
+    <!-- VIEW 1: INTERACTIVE INFINITY POSTER + WEEKLY ATELIER -->
+    <section id="viewPoster" class="view-section is-active" aria-label="Sonsuzluk Posteri">
+      <div class="canvas-toolbar">
+        <div class="toolbar-group" role="group" aria-label="Kamera ve Lop Odağı">
+          <button type="button" class="chip-btn is-active" id="camFull" data-cam="full">Tam Poster (∞)</button>
+          <button type="button" class="chip-btn" id="camLeft" data-cam="left">Sol Lop · Oca–Haz</button>
+          <button type="button" class="chip-btn" id="camRight" data-cam="right">Sağ Lop · Tem–Ara</button>
+          <button type="button" class="chip-btn" id="camFocus" data-cam="focus">Seçili Halkaya Yaklaş</button>
+        </div>
+
+        <div class="toolbar-group" role="group" aria-label="Dokunuş Modu ve Düzen">
+          <button type="button" class="chip-btn is-active" id="modeInspect" data-mode="inspect" title="Halkaya dokununca 7 günü ve notunu aç">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <span>İncele</span>
+          </button>
+          <button type="button" class="chip-btn is-brush" id="modeBrush" data-mode="brush" title="Poster üzerinde her dokunuşta doğrudan +1 gün boya">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18.37 2.63 14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3Z" />
+              <path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7" />
+            </svg>
+            <span>Fırça Modu</span>
+          </button>
+          <button type="button" class="chip-btn" id="btnToggleFullCanvas" title="Sağ paneli gizle veya göster">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+            <span>Tam Tuval</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="poster-workspace" id="posterWorkspace">
+        <!-- Poster Sheet -->
+        <div class="poster-frame" id="posterFrame">
+          <div class="svg-stage-wrap" id="svgStageWrap">
+            <svg id="infinitySvg" viewBox="0 0 1400 845" role="img" aria-label="Zinciri Kırma 2027 Sonsuzluk 52 Haftalık Etkileşimli Poster"></svg>
+          </div>
+
+          <!-- 1-3 Ocak 2027 Prelude Strip -->
+          <div class="prelude-bar">
+            <div>
+              <strong>Yılın İlk Nefesi (1–3 Ocak 2027):</strong>
+              <span>İlk Pazartesi halkasından (4 Ocak) önceki 3 ısınma günü</span>
+            </div>
+            <div class="prelude-days" id="preludeDaysContainer"></div>
+          </div>
+        </div>
+
+        <!-- Weekly Ring Atelier Inspector -->
+        <aside class="ring-inspector" id="ringInspector" aria-label="Seçili Halka Atölyesi">
+          <div class="inspector-top">
+            <div>
+              <div class="inspector-kicker" id="inspKicker">1. HALKA · SOL LOP</div>
+              <h2 class="inspector-title" id="inspTitle">4 – 10 Ocak 2027</h2>
+              <div class="inspector-dates" id="inspSubtitle">Ocak ayının ilk haftası</div>
+            </div>
+            <div class="week-nav-btns">
+              <button type="button" class="icon-btn-sm" id="btnPrevWeek" title="Önceki Halka (Sol Ok)" aria-label="Önceki Halka">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+              </button>
+              <button type="button" class="icon-btn-sm" id="btnNextWeek" title="Sonraki Halka (Sağ Ok)" aria-label="Sonraki Halka">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Enlarged Live Ring Preview + Quick Stepper -->
+          <div class="inspector-hero-ring">
+            <div class="hero-ring-svg-box" id="inspHeroSvgBox"></div>
+            <div class="hero-ring-copy">
+              <div class="ring-state-badge" id="inspStateBadge">0 / 4 Gün · Başlangıç</div>
+              <p class="hero-quote" id="inspQuote">Halkayı kapatmak için bu hafta 4 gün yeterli.</p>
+              <div class="quick-stepper">
+                <button type="button" class="step-btn" id="btnMinusDay" aria-label="Bir gün geri al">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                  </svg>
+                  <span>Geri Al</span>
+                </button>
+                <button type="button" class="step-btn is-primary" id="btnPlusDay" aria-label="Bir gün boya">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                  </svg>
+                  <span>1 Gün Boya</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7 Specific Weekdays -->
+          <div class="weekday-section">
+            <div class="section-label-row">
+              <span class="section-micro-title">Haftanın Günleri</span>
+              <span class="section-micro-hint" id="inspCountHint">0 gün işaretli</span>
+            </div>
+            <div class="weekday-grid" id="inspWeekdayGrid"></div>
+
+            <div class="section-label-row" style="margin-top: 13px; margin-bottom: 6px;">
+              <span class="section-micro-title">Haftalık Odak Derinliği</span>
+              <span class="section-micro-hint" id="inspMinRuleHint">Esnek Eşik</span>
+            </div>
+            <div class="depth-row" id="inspDepthRow">
+              <button type="button" class="depth-chip" data-depth="spark">Kıvılcım</button>
+              <button type="button" class="depth-chip" data-depth="flow">Tam Akış</button>
+              <button type="button" class="depth-chip" data-depth="peak">Derin Zirve</button>
+            </div>
+          </div>
+
+          <!-- Weekly Micro-Journal -->
+          <div class="journal-section">
+            <div class="section-label-row">
+              <label for="inspNoteInput" class="section-micro-title">Haftanın İzi & Notu</label>
+              <span class="section-micro-hint" id="inspSavedIndicator">Otomatik kayıt</span>
+            </div>
+            <textarea
+              id="inspNoteInput"
+              class="journal-textarea"
+              placeholder="Bu hafta halkayı ne besledi, ne öğrendin veya nerede zorlandın?"
+            ></textarea>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 2: 52 HALKA GÜNLÜĞÜ (ALL 12 MONTHS & WEEKS STREAM) -->
+    <section id="viewLedger" class="view-section" aria-label="52 Halka Aylık Günlük">
+      <div class="ledger-controls">
+        <div class="toolbar-group" role="group" aria-label="Halka Filtresi">
+          <button type="button" class="chip-btn is-active" data-filter="all">Tümü (52)</button>
+          <button type="button" class="chip-btn" data-filter="closed">Kapananlar (4+ Gün)</button>
+          <button type="button" class="chip-btn" data-filter="crowned">Taçlananlar (5–7 Gün)</button>
+          <button type="button" class="chip-btn" data-filter="partial">Yarım Kalanlar (1–3)</button>
+          <button type="button" class="chip-btn" data-filter="noted">Notlu Haftalar</button>
+        </div>
+
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input type="search" id="ledgerSearchInput" class="search-input" placeholder="Ay, tarih veya hafta notu ara..." aria-label="Hafta veya not ara" />
+        </div>
+      </div>
+
+      <div class="months-stream" id="monthsStreamGrid"></div>
+    </section>
+
+    <!-- VIEW 3: RİTİM & İÇGÖRÜ (ANTI-PERFECTIONIST ANALYTICS) -->
+    <section id="viewInsights" class="view-section" aria-label="Ritim ve İçgörü Analizi">
+      <div class="insights-layout">
+        <div class="kpi-strip" id="insightsKpiStrip"></div>
+
+        <div class="insights-two-col">
+          <div class="insight-panel">
+            <h3 class="panel-heading">Haftanın Günleri Omurgası</h3>
+            <p class="panel-desc">Hangi günler zincirini en güvenilir şekilde taşıyor? En güçlü 4 günün, halka eşiğinin doğal omurgasıdır.</p>
+            <div class="weekday-bars" id="insightsWeekdayBars"></div>
+          </div>
+
+          <div class="insight-panel">
+            <h3 class="panel-heading">Sonsuzluk Simetrisi · Sol ve Sağ Lop</h3>
+            <p class="panel-desc">Yılın ilk yarısı (Ocak–Temmuz başı · 27 halka) ile ikinci yarısı (Temmuz–Aralık · 25 halka) arasındaki ritim dengesi.</p>
+            <div class="lobe-compare" id="insightsLobeCompare"></div>
+          </div>
+        </div>
+
+        <div class="insight-panel">
+          <h3 class="panel-heading">4 Gün Eşiği Felsefesi & Esnek Süreklilik Raporu</h3>
+          <p class="panel-desc" id="insightsPhilosophyReport" style="margin-bottom:0; font-size: 0.92rem; line-height: 1.6;"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       MODAL 1: NİYET & MANİFESTO ATÖLYESİ (VOWS + CHAIN SETTINGS)
+       ==================================================================== -->
+  <div class="modal-backdrop" id="modalVows" role="dialog" aria-modal="true" aria-labelledby="modalVowsTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="modalVowsTitle">Sonsuzluk Niyeti & Zincir Ayarları</h2>
+          <p class="modal-sub">Posterinin sol ve sağ kanadına mühürlenecek iki temel cümle.</p>
+        </div>
+        <button type="button" class="icon-btn-sm" id="btnCloseVows" aria-label="Kapat">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="formVows">
+        <div class="form-field">
+          <label class="field-label" for="inputChainName">Zincir Başlığı</label>
+          <input type="text" id="inputChainName" class="text-input" maxlength="40" placeholder="Örn: Derin Çalışma, Kitap Okuma, Zinde Beden..." required />
+        </div>
+
+        <div class="form-field">
+          <label class="field-label" for="inputLeftVow">Sol Lop · İçsel Niyet</label>
+          <span class="field-serif-prompt">“Sonucunu hazır verseler bile yapmak istediğim şey”</span>
+          <input type="text" id="inputLeftVow" class="text-input is-serif" maxlength="64" placeholder="Örn: Her sabah zihnimi berraklaştıran derin okuma ve üretim" />
+          <div class="prompt-suggestions" data-target="inputLeftVow">
+            <button type="button" class="suggestion-pill">Her gün masaya oturup derinleşerek öğrenmek</button>
+            <button type="button" class="suggestion-pill">Zihnimi besleyen nitelikli eserler okumak</button>
+            <button type="button" class="suggestion-pill">Bedenime ve ruhuma özen göstererek güçlenmek</button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="field-label" for="inputRightVow">Sağ Lop · Yılın Adı</label>
+          <span class="field-serif-prompt">“Bir yıl sonra bu yılı hangi adla anacağım”</span>
+          <div class="year-name-input-wrap">
+            <input type="text" id="inputRightVow" class="text-input is-serif" maxlength="34" placeholder="Örn: Sebat ve Derinleşme" />
+            <span class="year-suffix-tag">YIL</span>
+          </div>
+          <div class="prompt-suggestions" data-target="inputRightVow">
+            <button type="button" class="suggestion-pill">Sebat</button>
+            <button type="button" class="suggestion-pill">Derinleşme</button>
+            <button type="button" class="suggestion-pill">Ustalık</button>
+            <button type="button" class="suggestion-pill">İstikrar</button>
+            <button type="button" class="suggestion-pill">Diriliş</button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="field-label" for="inputMinRule">Zor Günler İçin “Minimum Kıvılcım Eşiği” (İsteğe Bağlı)</label>
+          <input type="text" id="inputMinRule" class="text-input" maxlength="60" placeholder="Örn: En yoğun günde bile en az 20 dakika odaklanmak" />
+        </div>
+
+        <div class="form-field">
+          <span class="field-label">Mürekkep & Boya Pigmenti</span>
+          <div class="swatch-row" id="pigmentSwatches">
+            <button type="button" class="swatch-btn is-selected" data-pigment="amber">
+              <span class="swatch-circle" style="background:#D68838"></span>
+              <span>Kehribar</span>
+            </button>
+            <button type="button" class="swatch-btn" data-pigment="cobalt">
+              <span class="swatch-circle" style="background:#2B5B84"></span>
+              <span>Çivit</span>
+            </button>
+            <button type="button" class="swatch-btn" data-pigment="sage">
+              <span class="swatch-circle" style="background:#3D7054"></span>
+              <span>Adaçayı</span>
+            </button>
+            <button type="button" class="swatch-btn" data-pigment="terracotta">
+              <span class="swatch-circle" style="background:#B44938"></span>
+              <span>Kiremit</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost-pill" id="btnDeleteChain" style="margin-right:auto; color: var(--danger); border-color: rgba(180,73,56,0.35);">Zinciri Sil</button>
+          <button type="button" class="btn-ghost-pill" id="btnCancelVows">Vazgeç</button>
+          <button type="submit" class="btn-stamp">Postere Mühürle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL 2: POSTER İNDİR, YAZDIR & VERİ YEDEĞİ STÜDYOSU
+       ==================================================================== -->
+  <div class="modal-backdrop" id="modalExport" role="dialog" aria-modal="true" aria-labelledby="modalExportTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="modalExportTitle">Poster Çıktısı & Veri Yedeği</h2>
+          <p class="modal-sub">Duvar posteri, iPad kilit ekranı veya cihazlar arası tam veri aktarımı.</p>
+        </div>
+        <button type="button" class="icon-btn-sm" id="btnCloseExport" aria-label="Kapat">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="export-grid">
+        <button type="button" class="export-card-btn" id="btnDownloadPng">
+          <span class="export-card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            300-DPI Poster (PNG)
+          </span>
+          <span class="export-card-desc">3600×2173 px ultra net baskı ve duvar kâğıdı görüntüsü indirir.</span>
+        </button>
+
+        <button type="button" class="export-card-btn" id="btnDownloadSvg">
+          <span class="export-card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 17 12 22 22 17" />
+              <polyline points="2 12 12 17 22 12" />
+            </svg>
+            Vektör Poster (SVG)
+          </span>
+          <span class="export-card-desc">Kaybı olmayan sonsuz ölçekli A3/A2 matbaa vektör dosyası.</span>
+        </button>
+
+        <button type="button" class="export-card-btn" id="btnPrintPoster">
+          <span class="export-card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            A4 / A3 Yatay Yazdır
+          </span>
+          <span class="export-card-desc">Tüm arayüzü gizleyip yalnızca saf Sonsuzluk posterini yazdırır.</span>
+        </button>
+
+        <button type="button" class="export-card-btn" id="btnExportJson">
+          <span class="export-card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Tam Veri Yedeği (JSON)
+          </span>
+          <span class="export-card-desc">Tüm zincirlerini, günlerini ve hafta notlarını tek dosyada yedekler.</span>
+        </button>
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding-top:12px; border-top:1px solid var(--border-hairline);">
+        <div>
+          <input type="file" id="inputImportJson" accept="application/json,.json" style="display:none" />
+          <button type="button" class="btn-ghost-pill" id="btnTriggerImport">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            <span>Yedek Dosyası Yükle</span>
+          </button>
+        </div>
+
+        <button type="button" class="btn-ghost-pill" id="btnResetActiveMarks" style="color: var(--danger); border-color: rgba(180,73,56,0.35);">
+          Bu Zincirin İşaretlerini Sıfırla
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Shelf -->
+  <div class="toast-shelf" id="toastShelf" role="status" aria-live="polite"></div>
+
+  <script src="./app.js?v=3"></script>
+</body>
+</html>

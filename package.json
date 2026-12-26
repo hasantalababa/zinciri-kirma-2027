@@ -1,0 +1,12 @@
+{
+  "name": "zinciri-kirma-2027-sonsuzluk",
+  "version": "1.0.0",
+  "description": "Zinciri Kırma 2027: Sonsuzluk — 52 haftalık etkileşimli sonsuzluk döngüsü, niyet atölyesi ve 300-DPI poster uygulaması",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

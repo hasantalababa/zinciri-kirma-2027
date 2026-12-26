@@ -1,0 +1,32 @@
+{
+  "name": "Zinciri Kırma 2027 · Sonsuzluk",
+  "short_name": "Sonsuzluk 27",
+  "description": "52 haftalık etkileşimli Sonsuzluk halkası, niyet manifestosu ve 300-DPI poster atölyesi.",
+  "start_url": "./?v=3",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F7F3EB",
+  "theme_color": "#F7F3EB",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
