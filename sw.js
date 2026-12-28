@@ -1,14 +1,14 @@
-const CACHE_NAME = 'zinciri-kirma-2027-v4';
+const CACHE_NAME = 'zinciri-kirma-2027-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=4',
-  './app.js?v=4',
-  './icon.svg?v=4',
-  './icon-192.png?v=4',
-  './icon-512.png?v=4',
-  './apple-touch-icon.png?v=4',
-  './manifest.webmanifest?v=4'
+  './styles.css?v=5',
+  './app.js?v=5',
+  './icon.svg?v=5',
+  './icon-192.png?v=5',
+  './icon-512.png?v=5',
+  './apple-touch-icon.png?v=5',
+  './manifest.webmanifest?v=5'
 ];
 
 self.addEventListener('install', (event) => {

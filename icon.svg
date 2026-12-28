@@ -1,4 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <style>
+    .bg { fill: #FFFFFF; }
+    .gap { stroke: #FFFFFF; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #101216; }
+      .gap { stroke: #101216; }
+    }
+  </style>
   <defs>
     <linearGradient id="gLeft" x1="94" y1="340" x2="290" y2="160" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#2B73E8"/>
@@ -15,15 +23,15 @@
       <circle cx="256" cy="342.3" r="48"/>
     </clipPath>
   </defs>
-  <rect width="512" height="512" rx="114" fill="#FFFFFF"/>
+  <rect class="bg" width="512" height="512" rx="114"/>
   <circle cx="198" cy="256" r="104" fill="none" stroke="url(#gLeft)" stroke-width="40"/>
   <circle cx="314" cy="256" r="104" fill="none" stroke="url(#gRight)" stroke-width="40"/>
   <g clip-path="url(#overTop)">
-    <circle cx="198" cy="256" r="104" fill="none" stroke="#FFFFFF" stroke-width="60"/>
+    <circle class="gap" cx="198" cy="256" r="104" fill="none" stroke-width="60"/>
     <circle cx="198" cy="256" r="104" fill="none" stroke="url(#gLeft)" stroke-width="40"/>
   </g>
   <g clip-path="url(#overBottom)">
-    <circle cx="314" cy="256" r="104" fill="none" stroke="#FFFFFF" stroke-width="60"/>
+    <circle class="gap" cx="314" cy="256" r="104" fill="none" stroke-width="60"/>
     <circle cx="314" cy="256" r="104" fill="none" stroke="url(#gRight)" stroke-width="40"/>
   </g>
 </svg>

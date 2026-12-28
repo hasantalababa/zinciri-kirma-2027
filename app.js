@@ -2392,7 +2392,7 @@
 
     if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=4').then((reg) => reg.update()).catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=5').then((reg) => reg.update()).catch(() => {});
       });
     }
   }
